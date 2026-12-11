@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_robot.html" import robot %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<section class="hero-home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Connect &bull; Innovate &bull; Grow</span>
+      <h1>One group.<br><span class="grad">Steel and technology.</span></h1>
+      <p class="lead">The Bharat Group brings strong steel for homes, factories and infrastructure together with modern technology for growing businesses.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#companies">Our companies {{ icon('arrow') }}</a>
+        <a class="btn btn-ghost" href="{{ url_for('contact') }}">Contact us</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group: Connect, Innovate, Grow">
+    </div>
+  </div>
+</section>
+
+<section class="companies" id="companies" aria-labelledby="co-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our companies</span>
+      <h2 id="co-h">Choose where you want to go</h2>
+      <p>Our robot guide will point you to the right website.</p>
+    </div>
+    <div class="co-grid">
+      {% for slug, c in companies.items() %}
+      <article class="co-card {{ slug }}">
+        <div class="co-body">
+          <span class="logo"><img src="{{ url_for('static', filename='img/' ~ slug ~ '.png') }}" alt="{{ c.name }}"></span>
+          <p>{{ c.line }}</p>
+          <div class="btn-row">
+            <a class="btn btn-light" id="visit-{{ slug }}" href="{{ c.site }}" target="_blank" rel="noopener" data-point="{{ slug }}">Visit website {{ icon('arrow') }}</a>
+          </div>
+        </div>
+        <div class="co-robot">{{ robot(slug, '#visit-' ~ slug) }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why The Bharat Group</span>
+      <h2>Connect. Innovate. Grow.</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value"><span class="num">01</span><h3>Connect</h3><p>One group, two companies. Talk to us once for steel supply or technology and we connect you to the right team.</p></div>
+      <div class="value"><span class="num">02</span><h3>Innovate</h3><p>Modern websites, software, automation and AI on one side. Reliable, quality steel on the other.</p></div>
+      <div class="value"><span class="num">03</span><h3>Grow</h3><p>From builders and dealers to new businesses, we help you grow with simple pricing and clear support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to start?</h2>
+    <p>Tell us what you need. We will call you soon.</p>
+    <a class="btn btn-light" href="{{ url_for('contact') }}">Send an enquiry {{ icon('arrow') }}</a>
+  </div>
+</section>
+{% endblock %}

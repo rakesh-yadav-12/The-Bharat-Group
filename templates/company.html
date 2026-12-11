@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_robot.html" import robot %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ c.name }} | The Bharat Group{% endblock %}
+{% block theme %}{{ slug }}-page{% endblock %}
+{% block content %}
+<section class="hero-company landing {{ slug }}">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="logo"><img src="{{ url_for('static', filename='img/' ~ slug ~ '.png') }}" alt="{{ c.name }}"></span>
+      <h1>{{ c.hook }}</h1>
+      <p class="teaser">{{ c.teaser }}</p>
+      <ul class="chips">{% for chip in c.chips %}<li>{{ chip }}</li>{% endfor %}</ul>
+      <div class="btn-row">
+        <a class="btn btn-light btn-xl" id="visit-{{ slug }}" href="{{ c.site }}" target="_blank" rel="noopener" data-point="{{ slug }}">Visit website {{ icon('arrow') }}</a>
+      </div>
+    </div>
+    <div class="co-robot big">{{ robot(slug, '#visit-' ~ slug, true) }}</div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% from "_robot.html" import robot %}
+{% from "_icons.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}The Bharat Group | Steel and Technology{% endblock %}</title>
+<meta name="description" content="The Bharat Group: The Bharat Steel and The Bharat Tech. Connect, Innovate, Grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block theme %}{% endblock %}">
+<div class="watermark" aria-hidden="true">
+  {% for n in ([slug] if slug is defined else ["tech", "steel"]) %}{% for i in range(4 if slug is defined else 2) %}
+  <img src="{{ url_for('static', filename='img/' ~ n ~ '-wm.png') }}" alt="">{% endfor %}{% endfor %}
+</div>
+
+<!-- ============ HEADER ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span>{{ icon('mail') }}<a href="mailto:{{ email }}">{{ email }}</a></span>
+    <span>{{ icon('phone') }}<a href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a></span>
+    <span class="topbar-tag">Connect &bull; Innovate &bull; Grow</span>
+  </div>
+</div>
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="The Bharat Group home">
+      <img src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group">
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    <nav id="mainnav" aria-label="Main">
+      <a href="{{ url_for('home') }}" data-point="home" data-msg="Want to go back to the start? Click Home and I will take you there." {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('company', slug='steel') }}" data-point="steel" {% if slug is defined and slug == 'steel' %}aria-current="page"{% endif %}>The Bharat Steel</a>
+      <a href="{{ url_for('company', slug='tech') }}" data-point="tech" {% if slug is defined and slug == 'tech' %}aria-current="page"{% endif %}>The Bharat Tech</a>
+      <a href="{{ url_for('contact') }}" data-point="contact" data-msg="Want to talk to us? Click Contact and we will help you." {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+      <a class="btn btn-primary nav-cta" href="{{ url_for('contact') }}" data-point="enquiry" data-msg="Tell us what you need. Click here and send your enquiry.">Send Enquiry</a>
+    </nav>
+  </div>
+</header>
+
+<main>{% block content %}{% endblock %}</main>
+
+<!-- ============ SOCIAL PLATFORMS (separate section) ============ -->
+<section class="social-band" aria-labelledby="social-h">
+  <div class="wrap social-row">
+    <div>
+      <h2 id="social-h">Follow The Bharat Group</h2>
+      <p>Updates, projects and offers on our social platforms.</p>
+    </div>
+    <ul class="social-list">
+      {% for name, url, key in social %}
+      <li><a class="social-btn social-{{ key }}" href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ name }}">{{ icon(key) }}<span>{{ name }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FOOTER (separate section) ============ -->
+<footer class="site-footer">
+  <div class="wrap family" aria-labelledby="fam-h">
+    <p class="family-eyebrow">The Bharat Group family</p>
+    <h2 id="fam-h">Our Child Companies</h2>
+    <div class="family-row">
+      <div class="fam-card steel reveal" style="--d:0s">
+        <img src="{{ url_for('static', filename='img/steel.png') }}" alt="The Bharat Steel">
+        <span class="fam-tag">Child company of The Bharat Group</span>
+      </div>
+      <div class="fam-join" aria-hidden="true"><i></i><b>+</b><i></i></div>
+      <div class="fam-card tech reveal" style="--d:.18s">
+        <img src="{{ url_for('static', filename='img/tech.png') }}" alt="The Bharat Tech">
+        <span class="fam-tag">Child company of The Bharat Group</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="f-brand">
+      <img src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group">
+      <p>One group. Steel and technology. A unified platform for a stronger tomorrow.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact us</a></li>
+        <li><a href="{{ url_for('contact') }}">Send an enquiry</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Get in Touch</h3>
+      <ul class="f-contact">
+        <li>{{ icon('mail') }}<a href="mailto:{{ email }}">{{ email }}</a></li>
+        <li>{{ icon('phone') }}<a href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a></li>
+        <li>{{ icon('whatsapp') }}<a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">WhatsApp us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <p>© {{ year }} The Bharat Group. The Bharat Steel and The Bharat Tech are our companies.</p>
+      <p>Connect &bull; Innovate &bull; Grow</p>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

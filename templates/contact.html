@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_robot.html" import robot %}
+{% from "_icons.html" import icon %}
+{% block title %}Contact | The Bharat Group{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap"><span class="eyebrow">Contact</span><h1>Send an enquiry</h1><p class="lead">Tell us what you need and we will call you soon.</p></div>
+</section>
+<section class="contact-section">
+  <div class="wrap contact-grid">
+    <div class="form-card">
+      {% for m in get_flashed_messages() %}<p class="offer" role="status">{{ m }}</p>{% endfor %}
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Company
+          <select name="company">{% for slug, c in companies.items() %}
+            <option value="{{ slug }}" {% if slug == chosen %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+          </select></label>
+        <div class="two">
+          <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Phone number <input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+        </div>
+        <label>Message <textarea name="message" rows="5" required maxlength="1000"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send enquiry {{ icon('arrow') }}</button>
+      </form>
+    </div>
+    <aside class="info-card">
+      <h2>Talk to us directly</h2>
+      <ul class="f-contact">
+        <li>{{ icon('whatsapp') }}<a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li>{{ icon('mail') }}<a href="mailto:{{ email }}">{{ email }}</a></li>
+        <li>{{ icon('phone') }}<a href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a></li>
+      </ul>
+      </aside>
+  </div>
+</section>
+{% endblock %}
